@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electron Studio Privacy Policy | Electron Game Studios</title>
+  <meta name="description" content="What Electron Studio accesses, how it uses store data and how to revoke access and delete local records.">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header><a class="brand" href="./">Electron Studio</a><a href="/">Electron Game Studios</a></header>
+<main><article>
+  <p class="eyebrow">Effective December 30, 2026</p>
+  <h1>Electron Studio privacy policy</h1>
+  <p>Electron Game Studios operates <a href="./">Electron Studio</a>, a private desktop tool for authorized studio operators. This policy covers the tool and its connections to developer accounts. Our <a href="/privacy.html">games privacy policy</a> covers our games separately.</p>
+  <h2>Google account access</h2>
+  <p>Google handles sign-in. The app receives authorization tokens so it can refresh data without asking for a password each time. It does not receive your Google password.</p>
+  <ul>
+    <li><strong>Google Play Developer access.</strong> The Android Publisher permission allows viewing and managing the connected developer account. Electron Studio uses it to read app and product identifiers, pricing, availability, listings, reviews, builds and testing tracks. It also supports operator-approved changes such as updating prices and listings, uploading builds and screenshots, preparing test releases and posting review replies.</li>
+    <li><strong>Read-only Google Cloud Storage access.</strong> Google grants read access across storage available to the account. The reporting connector limits requests to the configured Google Play reports bucket. It reads install, listing performance and sales reports to calculate visits, acquisitions, conversion, active installs, charges and refunds.</li>
+  </ul>
+  <p>Sales files can include order identifiers, product and device details, transaction amounts and buyer location fields. The connector processes these files in memory and saves daily summaries by app and currency. It does not retain raw sales files or buyer-level records. The review inbox stores review IDs, text, ratings, dates and reply status. Review text can contain information entered by the reviewer.</p>
+  <h2>Apple and local project data</h2>
+  <p>If connected, App Store Connect supplies app records, in-app purchase pricing, versions, testing groups, reviews and available sales and analytics reports. The app uses these to monitor performance and prepare store changes. It also reads local project files, Git history, builds and screenshots for release preparation. On-device language tools can translate listing text and draft release notes.</p>
+  <h2>Use and disclosure</h2>
+  <p>We use connected account data to provide the features described above. The app sends requests to Google and Apple for their respective services, including content an operator chooses to upload or submit. Store listings and developer replies may become public. The dashboard can load public app artwork from Google.</p>
+  <p>Operators can export reports or grant other tools access to local summaries, including through the optional assistant integration. Information shared this way is subject to the receiving service’s practices. Keep exports and local access restricted to authorized recipients.</p>
+  <p>We do not sell Google user data, use it for advertising or train general-purpose AI models with it. Electron Studio’s use and transfer of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+  <h2>Storage and security</h2>
+  <p>Electron Studio connects to the stores over HTTPS. Its dashboard listens on the local computer. Credentials and report caches are stored in the operator’s local account with restricted file permissions, outside the source repository. Protect the Mac and its backups. Other software running under the same account may be able to access this data.</p>
+  <p>These public information pages are hosted by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>. They contain no sign-in form, analytics script or account reports.</p>
+  <h2>Retention, revocation and deletion</h2>
+  <p>Local tokens, snapshots, reports, reviews, drafts and release kits remain until deleted or replaced. There is no automatic expiration for local archives.</p>
+  <ol>
+    <li>To stop Google access, remove the app in <a href="https://myaccount.google.com/connections">Google Account connections</a>. To stop Apple access, revoke the relevant API key in App Store Connect.</li>
+    <li>To erase local manager data, quit Electron Studio and remove <code>~/.config/play-pricing-manager</code> from the Mac. This also removes local settings, saved drafts, credentials and history. Delete separate exports, downloaded keys and backups as appropriate.</li>
+    <li>Revoking access does not erase existing copies. Deleting local files does not remove records or content already held by the stores.</li>
+  </ol>
+  <h2>Questions and requests</h2>
+  <p>For access, correction, deletion or privacy questions, contact Electron Game Studios at <a href="mailto:electron.cyber.secure@gmail.com">electron.cyber.secure@gmail.com</a>. We will update this page when our practices change.</p>
+</article></main>
+<footer><a href="./">Back to Electron Studio</a><a href="/">Electron Game Studios</a></footer>
+</body>
+</html>
