@@ -1,0 +1,508 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/dm-sans-400.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/dm-sans-700.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(fonts/dm-sans-800.woff2) format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --ink: #070b13;
+  --gold: #ffce62;
+  --line: #ffffff25;
+  --muted: #b6bfce;
+  --width: min(89%, 1430px);
+}
+html { background: var(--ink); scroll-behavior: smooth }
+body { margin: 0; font: 16px/1.55 "DM Sans", system-ui, sans-serif; color: #fafbff }
+body:has(dialog[open]) { overflow: hidden }
+h1, h2, h3, p { margin: 0 }
+h2, h3 { line-height: 1.1; letter-spacing: -.035em; font-weight: 800 }
+h2 { font-size: clamp(32px, 3.25vw, 52px) }
+a { text-decoration: none; color: inherit }
+button { font: inherit; color: inherit; background: none; padding: 0; border: 0; cursor: pointer }
+svg { width: 1.3em; height: 1.3em; flex: none }
+[hidden], .symbols { display: none !important }
+:focus-visible { outline: 3px solid #8eeaff; outline-offset: 4px }
+::selection { background: #ffc54c; color: #131625 }
+.wrap { width: var(--width); margin-inline: auto }
+.sr, .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.skip:focus { position: absolute; z-index: 10; padding: 1rem; background: var(--ink) }
+
+.masthead { background: #060a12; position: relative; z-index: 3; border-bottom: 1px solid #f8cf782b }
+.bar, .shelf, footer, .gallery-heading { display: flex; align-items: center; justify-content: space-between }
+.bar { height: clamp(76px, 5.8vw, 92px) }
+/* Display the TV and lettering from the original stacked logo side by side. */
+.brand { display: flex; align-items: center; gap: 9px; width: clamp(199px, 15.5vw, 242px) }
+.brand span { background-image: url(games/electron.webp); background-repeat: no-repeat; display: block }
+.tv {
+  width: 25%;
+  aspect-ratio: 1;
+  background-size: 292% auto;
+  background-position: 50% 15%;
+  clip-path: polygon(21% 0,32% 0,47% 18%,53% 18%,69% 0,78% 0,61% 21%,90% 25%,98% 34%,98% 90%,88% 94%,36% 99%,9% 94%,2% 86%,2% 34%,10% 25%,39% 21%);
+}
+.wordmark {
+  flex: 1;
+  aspect-ratio: 3.83;
+  background-size: 181% auto;
+  background-position: 50% 91.35%;
+  clip-path: polygon(1% 3%,99% 3%,99% 67%,81% 67%,81% 100%,19% 100%,19% 67%,1% 67%);
+}
+.menu { display: none }
+nav { display: flex; gap: clamp(24px, 3.4vw, 60px); margin-right: 3.8%; font-weight: 700 }
+nav a { position: relative; padding: 14px 0; color: #e0e3eb }
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 4px;
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+nav [aria-current], nav a:hover { color: var(--gold) }
+nav [aria-current]::after, nav a:hover::after { transform: scaleX(1) }
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .6em;
+  padding: 0 1.35em;
+  min-height: clamp(50px,3.8vw,62px);
+  border-radius: 9px;
+  border: 1px solid #ffffff94;
+  background: #080d1a80;
+  color: white;
+  font-weight: 700;
+  font-size: clamp(15px,1.12vw,18px);
+  transition: background .2s, box-shadow .2s, transform .2s;
+}
+.btn:hover { background: #ffffff22; transform: translateY(-2px); box-shadow: 0 6px 24px #0003 }
+.btn.contact { min-height: 42px; font-size: 15px; border-color: #efc365; padding: 0 1.2rem }
+.contact svg, .email, .links svg { color: var(--gold) }
+.btn.contact:hover { color: #080d18; background: var(--gold) }
+.contact:hover svg { color: inherit }
+.out { transform: rotate(-45deg) }
+.btn.primary {
+  background: linear-gradient(106deg,#ffdf80,#ffc24a);
+  border-color: #ffd77b;
+  color: #191205;
+  box-shadow: inset 0 1px #fff6, 0 4px 25px #ffb8001c;
+  font-weight: 800;
+}
+.primary:hover { background: #ffda74; box-shadow: 0 0 28px #ffcd4a55 }
+.primary svg:first-child { width: 1.45em; height: 1.55em }
+
+/* The store banners include their own wordmarks. Position text around them. */
+.showcase {
+  --scene: min(100vw, 1700px);
+  --mid: 39%;
+  position: relative;
+  isolation: isolate;
+  height: clamp(490px, 39vw, 665px);
+  background: #030a20;
+  border-bottom: 1px solid #ffcf6d45;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.slide { position: absolute; inset: 0; overflow: hidden; animation: reveal .34s ease-out }
+@keyframes reveal { from { opacity: .35 } to { opacity: 1 } }
+.key-art {
+  width: calc(.97 * var(--scene));
+  left: calc(50% - .465 * var(--scene));
+  position: absolute;
+  top: var(--mid);
+  transform: translateY(-50%);
+  mask-image: linear-gradient(90deg, transparent, black 4%, black 98%, transparent 100%), linear-gradient(transparent,black 4%,black 94%,transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg,#060a13c7,transparent 16%),
+    linear-gradient(27deg,#020717e0 8%,transparent 43%),
+    linear-gradient(-90deg, #04081245, transparent 14%);
+}
+.slide[data-game="legends"] { background: #010b26 }
+[data-game="legends"] .key-art { top: 40%; width: calc(.94 * var(--scene)); left: calc(50% - .48 * var(--scene)) }
+.slide[data-game="legends"]::after {
+  background: linear-gradient(0deg,#070d19c9,transparent 25%),
+    linear-gradient(18deg,#030919 8%,#020817b0 31%,transparent 50%);
+}
+.slide[data-game="witchmark"] { background: radial-gradient(ellipse at 60% 60%,#551c19,#190915 58%,#080814) }
+[data-game="witchmark"] .key-art {
+  width: min(61vw,1040px);
+  left: auto;
+  right: max(0px,50% - 850px);
+  top: 49%;
+  mask-image: linear-gradient(90deg,transparent,black 30%);
+}
+.pitch {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding-left: min(1.5vw,24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.eyebrow {
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  text-transform: uppercase;
+  letter-spacing: .26em;
+  font-size: clamp(12px,.94vw,16px);
+  font-weight: 800;
+  text-shadow: 0 2px 10px #000;
+}
+.eyebrow svg { filter: drop-shadow(0 0 7px #ffb018); font-size: 1.22em }
+.eyebrow::after { content: ""; width: 68px; height: 1px; background: linear-gradient(90deg,var(--gold),transparent) }
+.title {
+  width: calc(.36 * var(--scene));
+  height: calc(.116 * var(--scene));
+  margin: clamp(15px,1.35vw,24px) 0;
+}
+[data-game="legends"] .title { height: calc(.134 * var(--scene)) }
+[data-game="witchmark"] .title { height: auto; font: bold clamp(50px,5.45vw,92px)/1.2 Georgia,serif; color: #ffe9bc }
+.deck {
+  font-size: clamp(17px,1.36vw,22px);
+  max-width: min(36vw, 24em);
+  line-height: 1.48;
+  color: #f2f4ff;
+  text-shadow: 0 1px 5px #02040b, 0 2px 20px #02040b;
+  text-wrap: pretty;
+}
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: clamp(20px,1.9vw,34px) }
+.platform { display: flex; align-items: center; gap: 9px; margin-top: 16px; font-size: clamp(14px,1.06vw,18px); text-shadow: 0 1px 6px #000 }
+.platform svg { width: 1.15em; height: 1.15em }
+.controls {
+  position: absolute;
+  z-index: 2;
+  right: calc((100% - var(--width)) / 2);
+  bottom: clamp(20px,2.1vw,38px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.circle {
+  border: 1px solid #ffffff75;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #050b18a6;
+  font-size: 17px;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.circle:hover { color: var(--gold); border-color: var(--gold); background-color: #080d19 }
+.prev svg { transform: rotate(180deg) }
+.dots { display: flex; align-items: center }
+.dots button { display: grid; place-items: center; height: 44px; padding-inline: 6px }
+.dots button::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: #ffffffa8; transition: width .2s }
+.dots [aria-pressed="true"]::before { width: 28px; background: var(--gold); box-shadow: 0 0 12px #ffcf525c }
+.dots button:hover::before { background: var(--gold) }
+
+.library { padding-block: clamp(32px,3vw,56px) 0 }
+#coming-soon { padding-block: clamp(40px,4.5vw,76px) clamp(44px,5vw,80px) }
+.shelf { margin-bottom: clamp(20px,1.9vw,32px); gap: clamp(12px,2vw,36px) }
+.shelf::before { content: ""; height: 1px; background: var(--line); flex: 1 }
+.shelf h2 { order: -1; font-size: clamp(26px,3vw,48px) }
+.shelf a {
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  min-height: 44px;
+  font-size: clamp(14px,1.1vw,18px);
+  font-weight: 700;
+}
+.shelf a:hover { text-decoration: underline; text-underline-offset: .3em }
+.shelf svg { transform: rotate(90deg) }
+#coming-soon .shelf svg { transform: rotate(-90deg) }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,1.6vw,30px) }
+#coming-soon .grid { grid-template-columns: 1fr 1fr }
+.game {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #ffffff30;
+  background: #101623;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+/* Keep the entire store banners visible, and frame the gameplay in the portrait shots. */
+.cover { aspect-ratio: 1024 / 500; overflow: hidden }
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--focus,50%);
+  transition: transform .55s ease;
+}
+.game[data-game="neon"] { --focus: 17.65% }
+.game[data-game="neon"] img { width: 139%; max-width: none; margin-left: -19.5% }
+.game[data-game="cascade"] { --focus: 58% }
+.game[data-game="casebook"] { --focus: 0% }
+.game[data-game="cathedral"] { --focus: 37% }
+.game[data-game="color"] { --focus: 65% }
+.game[data-game="witchmark"] { --focus: 30% }
+.caption {
+  position: relative;
+  padding: clamp(16px,1.45vw,24px);
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  flex: 1;
+  background: linear-gradient(120deg,#151c2c,#0d1320);
+  border-top: 1px solid var(--line);
+}
+.caption h3 { font-size: clamp(20px,1.8vw,30px); align-self: end }
+.caption p { margin-top: 5px; color: #c5ccda; font-size: clamp(13px,1vw,16px); align-self: start }
+.caption::after {
+  content: "↗";
+  display: grid;
+  place-items: center;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: 34px;
+  height: 34px;
+  font-size: 22px;
+  line-height: 1;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  transition: color .25s, background .25s;
+}
+@media (hover: hover) {
+  .game:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 12px 30px #0006 }
+  .game:hover img { transform: scale(1.025) }
+  .game:hover .caption::after { background: var(--gold); color: #0e1420; border-color: transparent }
+}
+
+#studio { border-block: 1px solid var(--line); background: #0b1222 }
+.about, .help { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: 7%; padding-block: 64px }
+.about img { width: 100%; height: auto; border-radius: 14px }
+.about p, .help p, .description { max-width: 54ch; margin-top: 16px; color: #c4cad9; font-size: clamp(16px,1.24vw,19px) }
+.email { display: inline-block; margin-top: 10px; overflow-wrap: anywhere }
+.email:hover, footer a:hover, .links a:hover, .policy:hover { color: var(--gold); text-decoration: underline }
+.links a { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-weight: 700 }
+footer { padding-block: 26px; gap: 26px; font-size: 14px; border-top: 1px solid var(--line); color: var(--muted); flex-wrap: wrap }
+footer span { margin-right: auto }
+footer a:last-child { display: inline-flex; align-items: center; gap: 7px }
+footer svg { transform: rotate(-90deg) }
+
+dialog {
+  color: inherit;
+  background: linear-gradient(140deg,#17233c,#0a0f1e 60%);
+  border: 1px solid #45526b;
+  border-radius: 22px;
+  padding: clamp(22px,3vw,38px);
+  width: min(770px,95vw);
+  max-width: none;
+  max-height: 92vh; max-height: 92dvh;
+  overscroll-behavior: contain;
+  box-shadow: 0 20px 90px #000b;
+}
+dialog[open] { animation: reveal .25s }
+dialog::backdrop { background: #01050cdb; backdrop-filter: blur(7px) }
+.close { position: absolute; top: 18px; right: 18px; font-size: 26px; line-height: 1 }
+.info { display: flex; align-items: center; gap: 19px; padding-right: 46px }
+.info img { border-radius: 18px }
+.genre { color: var(--gold); font-weight: 700; font-size: 14px; margin-bottom: 5px }
+.info h2 { font-size: clamp(25px,3vw,38px) }
+.description { max-width: 65ch }
+.release { margin-top: 12px; font-weight: 700 }
+.policy { color: var(--muted); padding: 9px 0; text-decoration: underline }
+.gallery-heading { margin-block: 25px 12px; gap: 10px }
+.gallery-heading h3 { margin-right: auto; font-size: 21px }
+.screens { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #ffcf6a #152039; padding-bottom: 12px }
+.screens a { scroll-snap-align: start; border-radius: 12px; flex: none }
+.screens a:focus-visible { outline-offset: -4px }
+.screens img { height: min(40vh, 395px); display: block; border-radius: 12px; cursor: zoom-in }
+.circle:disabled { opacity: .35; cursor: default }
+
+/* Tiny glints echo the stars in the game artwork. */
+.slide:not([data-game="witchmark"]) .pitch::after {
+  content: "";
+  position: absolute;
+  left: 53%;
+  top: 14%;
+  width: 4px;
+  height: 4px;
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: -19vw -1vh 5px 1px #ffc954, -12vw 8vh 3px #fff4a5, 7vw -3vh 4px 1px #fff5ba, 4vw 22vh 7px 1px #fff5a5, 25vw 1vh 4px #fff7cc, -5vw 33vh 3px #ffaa43;
+  animation: sparkle 4s ease-in-out infinite alternate;
+}
+@keyframes sparkle {
+  from { opacity: .25; transform: translateY(4px) }
+  to { opacity: .95; transform: translateY(-8px) }
+}
+
+@media (max-width: 1160px) {
+  :root { --width: 91% }
+  .showcase { height: 460px }
+  .pitch { padding-left: 1vw }
+  .deck { max-width: 40vw }
+  .actions { gap: 12px }
+  .btn { padding: 0 1em }
+  .key-art { width: 100%; left: 1.5% }
+  .slide::after { background: linear-gradient(0deg,#020918 0%,transparent 22%),linear-gradient(27deg,#020717 8%,transparent 48%) }
+}
+@media (max-width: 960px) {
+  .bar { height: 68px }
+  nav { margin: 0; font-size: 15px; gap: 22px }
+  .brand { width: 172px }
+  .showcase { height: 398px; --mid: 38% }
+  .deck { font-size: 16px; max-width: 39vw; text-wrap: balance }
+  .btn { font-size: 14px; min-height: 46px; padding: 0 13px }
+  .actions { gap: 10px }
+  .controls { bottom: 16px }
+  .slide::after { background: linear-gradient(0deg,#03091b 0%,transparent 23%),linear-gradient(18deg,#020718 5%,transparent 56%) }
+  .grid { grid-template-columns: 1fr 1fr }
+  .about, .help { gap: 5% }
+}
+@media (max-width: 820px) {
+  .bar { gap: 18px }
+  .brand { margin-right: auto }
+  .menu { display: grid; order: 3; place-items: center; height: 44px; width: 44px; margin-right: -5px }
+  .menu svg { width: 26px; height: 26px }
+  nav {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: #070c17fa;
+    padding: 12px 5% 28px;
+    align-items: start;
+    flex-direction: column;
+    gap: 2px;
+    box-shadow: 0 20px 20px #0309176b;
+  }
+  nav a { width: 100%; border-bottom: 1px solid var(--line); font-size: 18px }
+  nav a::after { display: none }
+  .menu[aria-expanded="false"]:not([hidden]) + nav { display: none }
+  .bar:has(.menu[hidden]) { height: auto; padding: 12px 0; flex-wrap: wrap }
+  .bar:has(.menu[hidden]) nav { position: static; flex-direction: row; order: 3; padding: 0; width: 100%; box-shadow: none }
+  .bar:has(.menu[hidden]) nav a { font-size: 15px; text-align: center }
+  .about, .help { grid-template-columns: 1fr; gap: 28px; padding-block: 40px }
+  .about img { max-width: 440px }
+  .deck { font-size: 15px }
+  .btn { font-size: 13px; padding: 0 12px }
+  .title { margin: 14px 0 }
+  footer { gap: 12px 20px }
+}
+@media (max-width: 760px) {
+  .showcase { height: auto; --art-height: min(81vw,430px); background: #060a18 }
+  .slide { position: relative; padding-top: calc(var(--art-height) - 22px); text-align: center }
+  .key-art, [data-game="legends"] .key-art, [data-game="witchmark"] .key-art {
+    width: 100%;
+    height: var(--art-height);
+    inset: 0;
+    object-fit: cover;
+    object-position: 100% center;
+    transform: none;
+    mask-image: linear-gradient(black 71%,transparent 100%);
+  }
+  [data-game="legends"] .key-art { height: max(95vw, var(--art-height)); object-position: right center; mask-image: linear-gradient(black calc(var(--art-height) * .74),transparent var(--art-height)) }
+  [data-game="witchmark"] .key-art { object-position: 50% 20% }
+  .slide::after, .slide[data-game="legends"]::after { background: none }
+  .slide:not([data-game="witchmark"]) .pitch::after { display: none }
+  .pitch { align-items: center; padding: 0 0 10px }
+  .slide[data-game="witchmark"] .pitch { padding: 22px 0 30px }
+  .eyebrow { font-size: 11px; letter-spacing: .22em; gap: .8em }
+  .eyebrow::after, .eyebrow::before { width: 45px; height: 1px; content: ""; background: linear-gradient(90deg,var(--gold),transparent) }
+  .eyebrow::before { transform: scaleX(-1) }
+  .eyebrow svg { display: none }
+  .title, [data-game="legends"] .title {
+    width: min(74vw, 350px);
+    height: auto;
+    aspect-ratio: 3.26;
+    margin: 7px auto;
+    background: url(games/veilborn.webp) 0 50% / 237% auto no-repeat;
+    clip-path: polygon(0 0,100% 0,97% 19%,94% 22%,94% 89%,88% 78%,56% 89%,53% 100%,49% 89%,0 89%);
+    mask-image: linear-gradient(90deg, transparent, black 9%, black 95%,transparent),linear-gradient(transparent,black 11%,black 95%,transparent);
+    mask-composite: intersect;
+  }
+  [data-game="legends"] .title {
+    background: url(games/legends-wordmark.webp) center / contain no-repeat;
+    mask-image: none;
+    clip-path: none;
+    aspect-ratio: 3;
+  }
+  [data-game="witchmark"] .title { aspect-ratio: auto; background: none; mask-image: none; clip-path: none }
+  .deck { max-width: 390px; font-size: clamp(16px,3.7vw,18px); text-wrap: balance }
+  .actions { justify-content: center; margin-top: 19px }
+  .btn { font-size: clamp(12px,3.4vw,16px); min-height: 48px; gap: .5em; padding-inline: 1em }
+  .platform { margin-top: 13px }
+  .controls { position: relative; inset: auto; justify-content: center; margin: 6px auto 10px; gap: 14px }
+  .controls .circle { width: 38px; height: 38px; font-size: 15px }
+  .library { padding-top: 24px }
+  .shelf { margin-bottom: 15px }
+  .caption h3 { font-size: 23px }
+  .caption p { font-size: 14px }
+  .grid, #coming-soon .grid { grid-template-columns: 1fr }
+  dialog .actions { justify-content: flex-start }
+  .screens img { height: min(41vh,84vw) }
+  .info img { width: 56px; height: 56px; border-radius: 12px }
+  .info { gap: 12px }
+  .close { top: 12px; right: 12px }
+  footer span { width: 100% }
+}
+@media (max-width: 490px) {
+  .brand { width: 160px; gap: 6px }
+  .bar { gap: 12px; height: 64px }
+  .btn.contact { padding: 0 10px; min-height: 36px; font-size: 13px }
+  .contact svg { display: none }
+  footer { font-size: 12px; justify-content: flex-start }
+  .genre { font-size: 12px }
+  .screens img { height: min(39vh,74vw) }
+}
+@media (max-width: 370px) {
+  .brand { width: 134px }
+  .shelf { gap: 8px }
+  .shelf h2 { font-size: 22px }
+  .shelf a { font-size: 13px; gap: 4px }
+  .caption h3 { font-size: 21px }
+  .bar { gap: 5px }
+  .pitch .actions .btn { padding-inline: .72em }
+  .actions { gap: 7px }
+  .slide .actions .out { display: none }
+  .btn { padding-inline: .76em }
+  .info { align-items: flex-start }
+  .info img { width: 40px; height: 40px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition: none; animation: none !important }
+}
